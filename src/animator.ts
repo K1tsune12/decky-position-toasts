@@ -5,8 +5,9 @@
 // injectFCTrampoline ourselves, because a second trampoline on the same renderer
 // corrupts Decky's and breaks all toasts.
 //
-// The style redefines the animation of the toast popup element; the class name
-// is resolved from the CSS module at runtime so it survives Steam's hash rename.
+// The style redefines the animation of the toast popup element, found as the
+// element right after our <style> (plus its CSS-module class when Steam still
+// exposes it), so it survives Steam's hash renames and the ES module UI.
 // When animation is disabled we return the render untouched (fully safe).
 
 import { Patch, afterPatch, findClassModule } from '@decky/ui';
@@ -48,11 +49,15 @@ function keyframeBody(effect: AnimEffect, dir: AnimDirection): string {
 }
 
 function buildCss(s: PosSettings, cls: string): string {
-  if (!s.animEnabled || !cls) return '';
+  if (!s.animEnabled) return '';
   const name = 'tpEnter';
+  // We render [style, toast], so the toast popup is the element right after our
+  // <style>: that selector needs no class name. Newer Steam clients (ES module UI)
+  // no longer expose the toast CSS module to Decky, so the class is only a fallback.
+  const sel = ['style[data-tp="1"] + *', cls ? `.${cls}` : ''].filter(Boolean).join(', ');
   return (
     `@keyframes ${name} { ${keyframeBody(s.animEffect, s.animDirection)} }` +
-    `.${cls} { animation-name: ${name} !important;` +
+    `${sel} { animation-name: ${name} !important;` +
     ` animation-duration: ${s.animDurationMs}ms !important;` +
     ` animation-timing-function: cubic-bezier(.2,.8,.2,1) !important; }`
   );
