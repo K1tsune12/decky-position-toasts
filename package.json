@@ -1,6 +1,6 @@
 {
   "name": "decky-position-toasts",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Move Steam Deck notification toasts to any corner, with custom entry animations",
   "type": "module",
   "scripts": {
@@ -8,12 +8,14 @@
     "watch": "rollup -c -w"
   },
   "keywords": ["decky", "decky-loader", "steam-deck", "notifications"],
+  "repository": "https://github.com/K1tsune12/decky-position-toasts",
   "license": "BSD-3-Clause",
   "devDependencies": {
     "@decky/rollup": "^1.0.1",
     "@decky/ui": "^4.9.0",
     "@types/react": "18.3.3",
     "@types/react-dom": "18.3.0",
+    "rollup": "4.62.2",
     "shx": "^0.3.4",
     "typescript": "^5.5.4"
   },
